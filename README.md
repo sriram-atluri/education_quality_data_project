@@ -1,26 +1,49 @@
-# <Your project name>
+# <College Education and Career Stability>
 
 <Note - Replace all instructions within "<>" with your content.  Also delete the "<>">
 
 ## Project Overview 
 
 ### Business goal
-<This section is the first thing that someone coming to the repo will read, so make a compelling reason why they should be interested in this project. This will likely align with why you are interested in the project.  Somes questions to think about and answer include:  What is the overall goal of the analysis?  Why are you undertaking it?  What specific questions do you plan to answer with the analysis?>
+
+Higher education still holds as the means of providing essential skills and influencing long-term career success. This holds true even with the advent of changing education models, and alternative options. The goal of the analysis is to understand the correlation of various employment numbers as percentile-based incomes, no. of people employed, etc. As the future workforce is in preparation to shape society, it is crucial for potential college students and employers to have an understanding how different benchmarks are intricately involved in overall prosperity as career choices are made and how the professional/other environments affect or influence them.
+
+The data will answer the following or more questions:
+
+1. Which colleges/universities have a better overall standing in providing good education?
+2. Which majors are strong in different universities?
+3. How does career prosperity differ across life stages and other human factors?
+4. What is the statistical income distribution for different careers?
 
 ### Analysis approach
-<What analysis approach will be used to meet your goal / answer your quetions?  At a base level, it will fall into the lifecycle categories of Analytics, ML, and Reverse ETL.  This section should identify the category and provide more details.  For example, for an analytics project you could describe an example plot(s) that you think will be useful. For an ML project, you could identify the target variable and features.>
+
+
+The first two stages will be the data ingestion and data processing. The data ingestion is from the stated sources below. The data preprocessing will be done using Pandas and relevant Python tools to clean up data noise as missing values or N/A.
+
+The analysis approach will likely be within the field of Machine Learning to establish predictions based on career and monetary affluence based on historical patterns of university-career decisions and analyze which driving factors affect varying levels of prosperity.
 
 ### Data sources
 <You need at least two data sources.  Ideally, all data sources can be accessed via an API or other automated means so that the ingestion can be fully automated.  At least one data source should be ‘dynamic’ where it is regularly refreshed with new data that needs to be ingested periodically.> 
 
-#### <Your data source 1>
-<Document your first data source.  Include an overview of the data source, the specific location (URL), expected access to the data, how it will be used for your analysis, etc.  Some technical content like number of columns and rows, data types, overall size of the data, refresh frequency, etc is appropriate also.>
+College Major Career Analytics
 
-#### <Your data source 2>
-<Document your second data source.  Follow the guidance for data source 1.>
+The first data source is the College Major Career Analytics data set from Kaggle which is updated monthly. This data set is in the CSV format and consists of 72 columns. This data source is about 126.34 MB in size. 
+
+The URL is https://www.kaggle.com/datasets/srisyra02/college-major-career-analytics-dataset .
+
+College Scorecard
+
+The second data source is the College Scorecard. The data can be downloaded through the provided zip files split into most recent institution-level data and most recent data by field of study.
+
+The URL for the second data source is https://collegescorecard.ed.gov/data/ .
 
 #### <Your additonal data source(s)>
-<Document your additional data source(s) as needed.  Follow the guidance for data source 1.>
+
+International Labour Organization
+
+The third data source is from International Labour Organization as documented from a discussion post. Although not linked to colleges and earnings, this was chosen to reflect the employment numbers across different age, gender, education, etc to represent an overall picture of career stability. This can be accessed through API calls or CSV downloads.
+
+https://ilostat.ilo.org/
 
 ## Design - Data engineering lifecycle details
 This project aligns with the data engineering lifecycle.  The lifecycle is the foundation of the book, <u>Fundamentals of Data Engineering</u>, by Joe Ries and Matt Hously.  A screenshot of the lifecycle from the book is shown below.
