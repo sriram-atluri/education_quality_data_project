@@ -22,8 +22,7 @@ The first two stages will be the data ingestion and data processing. The data in
 
 The analysis approach will likely be within the field of Machine Learning to establish predictions based on career and monetary affluence based on historical patterns of university-career decisions and analyze which driving factors affect varying levels of prosperity.
 
-### Data sources
-<You need at least two data sources.  Ideally, all data sources can be accessed via an API or other automated means so that the ingestion can be fully automated.  At least one data source should be ‘dynamic’ where it is regularly refreshed with new data that needs to be ingested periodically.> 
+### Data sources 
 
 College Major Career Analytics
 
