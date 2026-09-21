@@ -14,13 +14,14 @@ The data will answer the following or more questions:
 2. Which majors are strong in different universities?
 3. How does career prosperity differ across life stages and other human factors?
 4. What is the statistical income distribution for different careers?
+5. How has career prosperity been over years and decades nationally?
 
 ### Analysis approach
 
 
 The first two stages will be the data ingestion and data processing. The data ingestion is from the stated sources below. The data preprocessing will be done using Pandas and relevant Python tools to clean up data noise as missing values or N/A.
 
-The analysis approach will likely be within the field of Machine Learning to establish predictions based on career and monetary affluence based on historical patterns of university-career decisions and analyze which driving factors affect varying levels of prosperity.
+The analysis approach will likely be within the field of Analytics to establish analysis reports for career and monetary affluence based on historical patterns of university-career decisions and analyze which driving factors affect varying levels of prosperity. Azure Cloud Services and Databricks likely candidates for helping with SQL-based data storage as well as data governance/auditing. PowerBI will be one of the tools for creating reports.
 
 ### Data sources 
 
