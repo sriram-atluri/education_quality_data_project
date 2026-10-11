@@ -10,11 +10,12 @@ Higher education still holds as the means of providing essential skills and infl
 
 The data will answer the following or more questions:
 
-1. Which colleges/universities have a better overall standing in providing good education?
-2. Which majors are strong in different universities?
-3. How does career prosperity differ across life stages and other human factors?
+1. Which colleges/universities can help provide quality education?
+2. Which majors/careers are strong in different universities?
+3. How does career prosperity differ across time?
 4. What is the statistical income distribution for different careers?
-5. How has career prosperity been over years and decades nationally?
+5. How does socioeconomic standing and family income affect overall net worth or success rate?
+6. How can colleges/universities understand various student factors in supporting their education and success?
 
 ### Analysis approach
 
@@ -25,25 +26,19 @@ The analysis approach will likely be within the field of Analytics to establish 
 
 ### Data sources 
 
-College Major Career Analytics
+__College Scorecard__
 
-The first data source is the College Major Career Analytics data set from Kaggle which is updated monthly. This data set is in the CSV format and consists of 72 columns. This data source is about 126.34 MB in size. 
+The first data source is the College Scorecard. The data can be downloaded through the provided zip files split into most recent institution-level data and most recent data by field of study, but also has an API option. This data is more focused on the earnings from the educational options and outcomes. 
 
-The URL is https://www.kaggle.com/datasets/srisyra02/college-major-career-analytics-dataset .
+The URL for the first data source is https://collegescorecard.ed.gov/data/ .
 
-College Scorecard
+__Urban Institute__
 
-The second data source is the College Scorecard. The data can be downloaded through the provided zip files split into most recent institution-level data and most recent data by field of study.
+The second data source is Education Data Portal. The data can be accessed interactively with the Data Explorer and with API. This data gives a more structural insight into the educational institutions that influence the quality of student education such as staffing, expenditures, tuition, and standardized test scores.
 
-The URL for the second data source is https://collegescorecard.ed.gov/data/ .
+The URL for the second data source is https://educationdata.urban.org/data-explorer .
 
 #### <Your additonal data source(s)>
-
-International Labour Organization
-
-The third data source is from International Labour Organization as documented from a discussion post. Although not linked to colleges and earnings, this was chosen to reflect the employment numbers across different age, gender, education, etc to represent an overall picture of career stability. This can be accessed through API calls or CSV downloads.
-
-https://ilostat.ilo.org/
 
 ## Design - Data engineering lifecycle details
 This project aligns with the data engineering lifecycle.  The lifecycle is the foundation of the book, <u>Fundamentals of Data Engineering</u>, by Joe Ries and Matt Hously.  A screenshot of the lifecycle from the book is shown below.
@@ -53,13 +48,17 @@ This project aligns with the data engineering lifecycle.  The lifecycle is the f
 This design section describes how this project implements the data engineering lifecycle.
 
 ### Architecture and technology choices
-<The default expectation is that you will use a lakehouse architectural approach for this project.  In most cases, the medallion architecture pattern will further clarify the data states and how the data is processed.  If your approach aligns with these expectations, simply stating that here will provide enough context for most readers (along with the details below).  If you are considering a different approach, then more elaboration is required (along with discussion with your instructor) >
+
+The primary technology stack for this project centers on Azure Databricks for scalable compute, data transformation, and SQL analytics. This will be paired with Azure Data Factory (ADF) for pipeline orchestration, automating the data ingestion flow from the Urban Institute and College Scorecard APIs directly into secure Azure storage.
 
 ### Data storage
-<What is your data storage organization?  What file format(s) are you using?  What are the important considerations for storage in your solution?>
+
+ For data formats, the raw API responses will initially be stored as JSON (to preserve raw fidelity), and subsequently processed into Parquet/Delta tables or structured CSVs for downstream analytics. For data organization, the project will implement a standard Medallion Architecture across two distinct directories.
 
 ### Ingestion
-<Design documentation for ingestion goes here.  Where does the data come from?  How is it ingested?  Where is it stored (be specific)?>
+
+<img width="1008" height="1440" alt="Ingestion Flow" src="https://github.com/user-attachments/assets/e87e5c3d-1426-4780-adaf-566e79acaf3b" />
+
 
 ### Transformation - Bronze to Silver
 <Design documentation for transformation goes here.  What steps are required to transform the data from its original form? Where is it stored (be specific)?  Note - a transformation to an efficient data storage format such as delta lake is expected.>
