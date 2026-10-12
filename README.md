@@ -49,11 +49,11 @@ This design section describes how this project implements the data engineering l
 
 ### Architecture and technology choices
 
-The primary technology stack for this project centers on Azure Databricks for scalable compute, data transformation, and SQL analytics. This will be paired with Azure Data Factory (ADF) for pipeline orchestration, automating the data ingestion flow from the Urban Institute and College Scorecard APIs directly into secure Azure storage.
+The primary technology stack for this project centers on Azure Databricks for scalable compute, data transformation, and SQL analytics. This will be paired with Azure Data Factory (ADF) for pipeline orchestration, automating the data ingestion flow from the Urban Institute and College Scorecard APIs directly into secure Azure storage. The Python programming language will be used.
 
 ### Data storage
 
- For data formats, the raw API responses will initially be stored as JSON (to preserve raw fidelity), and subsequently processed into Parquet/Delta tables or structured CSVs for downstream analytics. For data organization, the project will implement a standard Medallion Architecture across two distinct directories.
+ For data formats, the raw API responses will initially be stored as JSON (to preserve raw fidelity), and subsequently processed into Parquet/Delta tables or structured CSVs for downstream analytics. For data organization, the project will implement a standard Medallion Architecture across two distinct directories by hosting a container specific to this study. Medallion architecture consists of Bronze, Silver, and Gold layers. The Bronze layer will focus on obtaining the raw data from the API access, the Silver layer will focus on the cleaning and merging of the data, and the Gold layer will focus on creating the queries, reports, and visualization.
 
 ### Ingestion
 
@@ -68,6 +68,8 @@ The primary technology stack for this project centers on Azure Databricks for sc
 
 ## Undercurrents
 <The data engineering lifecylce identifies several undercurrents.  Identify and document the undercurrents (at least two) that are most relevant to your project.  Explain why these are the most relevant.  Keep in mind that the people accessing the repo may not know about undercurrents, so provide some context.>
+
+The undercurrents that encompass the project are Data Management, Data Architecture and Software Engineering. As of data management, it is imperative to have clean quality and understandable data as well as understanding of its origins. With respect to data architecture, a certain stack design and the decoupling of storage and compute is being done. As for software engineering, proper and reproducible code is important, keeping it defect-free, and ensuring code is adaptable to different conditions.
 
 ## Implementation
 
