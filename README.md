@@ -57,7 +57,7 @@ The primary technology stack for this project centers on Azure Databricks for sc
 
 ### Ingestion
 
-<img width="1008" height="1440" alt="Ingestion Flow" src="https://github.com/user-attachments/assets/e87e5c3d-1426-4780-adaf-566e79acaf3b" />
+<img width="1008" height="1440" alt="Ingestion Flow (1)" src="https://github.com/user-attachments/assets/12181ce8-ccec-4713-93ab-88f585ed2754" />
 
 
 ### Transformation - Bronze to Silver
