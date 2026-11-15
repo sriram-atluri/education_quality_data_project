@@ -65,7 +65,7 @@ The primary technology stack for this project centers on Azure Databricks for sc
 
 
 ### Serving - Silver to Gold
-<img width="1286" height="859" alt="Serving Phase Diagram_Silver to Gold" src="https://github.com/user-attachments/assets/06fdaa5a-1717-47ea-8618-acd847309fce" />
+<img width="1634" height="854" alt="Serving Phase Diagram_Silver to Gold" src="https://github.com/user-attachments/assets/4eda9de2-5ebc-40c4-ae4e-cfa7a74ea0c4" />
 
 
 ## Undercurrents
