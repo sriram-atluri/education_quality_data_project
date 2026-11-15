@@ -61,15 +61,19 @@ The primary technology stack for this project centers on Azure Databricks for sc
 
 
 ### Transformation - Bronze to Silver
-<Design documentation for transformation goes here.  What steps are required to transform the data from its original form? Where is it stored (be specific)?  Note - a transformation to an efficient data storage format such as delta lake is expected.>
+<img width="960" height="2400" alt="Transformation Phase Diagram_Bronze to Silver" src="https://github.com/user-attachments/assets/679b1bba-84ea-4db8-b1bc-061bd39017cf" />
+
 
 ### Serving - Silver to Gold
-<Design documentation for serving goes here.  What steps are required to transform the initial transformation into a format optimal for your analysis approach? Where is it stored (be specific)?  >
+<img width="1286" height="859" alt="Serving Phase Diagram_Silver to Gold" src="https://github.com/user-attachments/assets/06fdaa5a-1717-47ea-8618-acd847309fce" />
+
 
 ## Undercurrents
 <The data engineering lifecylce identifies several undercurrents.  Identify and document the undercurrents (at least two) that are most relevant to your project.  Explain why these are the most relevant.  Keep in mind that the people accessing the repo may not know about undercurrents, so provide some context.>
 
-The undercurrents that encompass the project are Data Management, Data Architecture and Software Engineering. As of data management, it is imperative to have clean quality and understandable data as well as understanding of its origins. With respect to data architecture, a certain stack design and the decoupling of storage and compute is being done. As for software engineering, proper and reproducible code is important, keeping it defect-free, and ensuring code is adaptable to different conditions.
+Undercurrents are the key concerns or critical areas of attention that underlie the different phases of the Data Engineering Lifecycle whether it is Generation, Ingestion, Storage, Transformation, and Serving (all these sequential phases). Different undercurrents are Security, Data Management, Data Ops, Data Architecture, Data Orchestration, and Software Engineering.  Undercurrents are important as they influence the major underpinnings of data engineering than mere data alone. Things include, but are not limited to data quality for analysis/predictions, how secure is the data, ensuring the data tools and resources fit in well, code deployability, etc. The specific undercurrents for the project are addressed below.
+
+The undercurrents that encompass the project are Data Management, Data Architecture and Software Engineering. As of data management, it is imperative to have clean quality and understandable data as well as understanding of its origins. This will involve cleaning the data of unnecessary data columns or with too many null values. With respect to data architecture, a certain stack design and the decoupling of storage and compute is being done by implementing Azure Delta Lake Storage and harnessing the Databricks server-less clustering. As for software engineering, proper and reproducible code is important, keeping it defect-free, trackable of modifications, and ensuring code is adaptable to different conditions. This project particularly syncs between GitHub and Azure Databricks, where the latter allows for writing code while the former monitors changes exclusively.
 
 ## Implementation
 
