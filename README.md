@@ -69,7 +69,7 @@ The primary technology stack for this project centers on Azure Databricks for sc
 
 
 ## Undercurrents
-<The data engineering lifecylce identifies several undercurrents.  Identify and document the undercurrents (at least two) that are most relevant to your project.  Explain why these are the most relevant.  Keep in mind that the people accessing the repo may not know about undercurrents, so provide some context.>
+
 
 Undercurrents are the key concerns or critical areas of attention that underlie the different phases of the Data Engineering Lifecycle whether it is Generation, Ingestion, Storage, Transformation, and Serving (all these sequential phases). Different undercurrents are Security, Data Management, Data Ops, Data Architecture, Data Orchestration, and Software Engineering.  Undercurrents are important as they influence the major underpinnings of data engineering than mere data alone. Things include, but are not limited to data quality for analysis/predictions, how secure is the data, ensuring the data tools and resources fit in well, code deployability, etc. The specific undercurrents for the project are addressed below.
 
