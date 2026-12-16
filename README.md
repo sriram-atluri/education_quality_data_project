@@ -1,7 +1,5 @@
 ## College Education and Career Stability
 
-<Note - Replace all instructions within "<>" with your content.  Also delete the "<>">
-
 ## Project Overview 
 
 ### Business goal
@@ -30,15 +28,18 @@ __College Scorecard__
 
 The first data source is the College Scorecard. The data can be downloaded through the provided zip files split into most recent institution-level data and most recent data by field of study, but also has an API option. This data is more focused on the earnings from the educational options and outcomes. 
 
-The URL for the first data source is https://collegescorecard.ed.gov/data/ .
+The URL for the first data source is [College Scorecard](https://collegescorecard.ed.gov/data/).
+
+__Opportunity Insights__
+
+The second data source is from Opportunity Insights. For this source, data is organized into separate categories that measure intergenerational economic mobility, mapping childhood roots, etc. The data set of particular interest was Longitudinal Estimates of Child and Parent Income by College and Gender Using Alternative College Attendance and Income Definitions (Table 5-1). The URL to access the second data source is [Opportunity Insights](https://opportunityinsights.org/data/https://opportunityinsights.org/data/).
 
 __Urban Institute__
 
-The second data source is Education Data Portal. The data can be accessed interactively with the Data Explorer and with API. This data gives a more structural insight into the educational institutions that influence the quality of student education such as staffing, expenditures, tuition, and standardized test scores.
+The third data source is Education Data Portal. The data can be accessed interactively with the Data Explorer and with API. This data gives a more structural insight into the educational institutions that influence the quality of student education such as staffing, expenditures, tuition, and standardized test scores. Unlike the College Scorecard source, there is no need to request an API key.
 
-The URL for the second data source is https://educationdata.urban.org/data-explorer .
+The URL for the third data source is [Urban Institute Data Portal](https://educationdata.urban.org/data-explorer) and contains the API usage instructions.
 
-#### <Your additonal data source(s)>
 
 ## Design - Data engineering lifecycle details
 This project aligns with the data engineering lifecycle.  The lifecycle is the foundation of the book, <u>Fundamentals of Data Engineering</u>, by Joe Ries and Matt Hously.  A screenshot of the lifecycle from the book is shown below.
@@ -49,7 +50,7 @@ This design section describes how this project implements the data engineering l
 
 ### Architecture and technology choices
 
-The primary technology stack for this project centers on Azure Databricks for scalable compute, data transformation, and SQL analytics. This will be paired with Azure Data Factory (ADF) for pipeline orchestration, automating the data ingestion flow from the Urban Institute and College Scorecard APIs directly into secure Azure storage. The Python programming language will be used.
+The primary technology stack for this project centers on Databricks for scalable compute, data transformation, and SQL analytics. This will be paired with Azure Data Factory (ADF) for pipeline orchestration, automating the data ingestion flow from the Urban Institute and College Scorecard APIs, along with Opportunity Insights. The Python programming language will be used within the Databricks notebook.
 
 ### Data storage
 
@@ -57,15 +58,17 @@ The primary technology stack for this project centers on Azure Databricks for sc
 
 ### Ingestion
 
-<img width="1008" height="1440" alt="Ingestion Flow (1)" src="https://github.com/user-attachments/assets/12181ce8-ccec-4713-93ab-88f585ed2754" />
-
+Within the data ingestion phase, all the raw data is being collected from College Scorecard, Opportunity Insights, and Urban Institute Data Portal based on select fields that provide useful textual and numerical data. College Scorecard and Urban Institute Data Portal use APIs while Opportunity Insights is downloaded, and custom Python script has been developed for it. The storage area will be a Volume in a Databricks Unity Catalog. The files will be stored in delta lake/parquet format. Security for the College Scorecard key is also considered as an imperative measure of Data Engineering practices by creating a Databricks secrets.
 
 ### Transformation - Bronze to Silver
-<img width="960" height="2400" alt="Transformation Phase Diagram_Bronze to Silver" src="https://github.com/user-attachments/assets/679b1bba-84ea-4db8-b1bc-061bd39017cf" />
 
+In this phase, the data is going to be cleaned up of columns that have excessive or all null values and/or rows with null values that won't contribute effectively to the rest of the data entries through a separate Python script. The columns are also renamed so they are reader-friendly than just a myraid of abbreviations and underscores. Likewise the data is stored in a delta/parquet format.
 
 ### Serving - Silver to Gold
-<img width="1634" height="854" alt="Serving Phase Diagram_Silver to Gold" src="https://github.com/user-attachments/assets/4eda9de2-5ebc-40c4-ae4e-cfa7a74ea0c4" />
+
+In this phase, a new Python script will join the datasets based on mutual attributes to build a singular cohesive data set that can be seamlessly used for PowerBI analysis than requiring separate data sets.
+
+<img width="960" height="540" alt="Architectural Diagram" src="https://github.com/user-attachments/assets/cc49d0fc-449c-45c4-90b8-36f3d974ec2a" />
 
 
 ## Undercurrents
@@ -79,5 +82,37 @@ The undercurrents that encompass the project are Data Management, Data Architect
 
 ### Navigating the repo
 
+To go about the git repo, the three different phases are structured as IngestToBronze, BronzeToSilver, and SilverToGold within the src directory that appears upon cloning. Within the directory, the subdirectories are named after those phases. The subdirectories consist of the scripts responsible for collection, transformation, and serving. Along with the scripts that perform their specific functions and produce the data in a delta/parquet formatting, the exploratory analysis files are stored in it to measure the accuracy of scanning the Spark dataframes of Delta lake parquets and verifying suitability for analysis.
+
 ### Reproduction steps
 <The spirit of this effort is that someone else could start with this repo and reproduce your analysis.  Outline the steps required to do so in this section.  This should include a description of the repo layout to ease navigation.>
+
+To reproduce this work, based on changes that happened midway through this project, Databricks can go about the bulk of producing analysis-rich educational data in response to the business questions. Everything is very much prepared. To go about this:
+
+1. Create a Unity Catalog and Volume, both with preferred names. In this case fall2026 and studenteducationproject.
+
+# Ingestion
+
+1. Request the API key for College Scorecard.
+2. The ingestion script is already prepared (will iterate in other sections too), but the location variables have to be setup correctly and the data to be manually downloaded is the Opportunity Insights Data Set, by going to the one with the name: Longitudinal Estimates of Child and Parent Income by College and Gender Using Alternative College Attendance and Income Definitions.
+3. Before running all the cells in sequential order, locate the second-to-last cell where you designate the scope name, the name of the key, and the string value holding the API key.
+   - Note: The Opportunity Insights data will be the fastest to ingest unlike the API setup seen for other data sets
+4. Run all the cells except the last two, see the delta lake files are loaded into the volume.
+
+The groundwork is laid out.
+
+# Transformation
+
+1. The transformation cells are also ready.
+2. The expected prerequisities will be loading the Spark dataframe from the **Ingestion** path, removing columns that have all null values and/or removing rows with null values.
+3. The last step for each data set is renaming the columns in a human-readable nomenclature with the names already preconfigured.
+4. The file should be loaded into a directory with the ending as _transformed containing the delta lake files.
+
+The data is now more cleaned up.
+
+# Gold
+
+1. This script being prepared too, the individual datasets are first loaded from the transformation phase.
+2. The College Scorecard and Opportunity Insights data are joined, followed by the Urban Institute Data Portal, all of which will be joined by School Name.
+3. The dataset from the second to last step should save in the directory combined_data_gold.
+4. A table is created at the end to recreate the saved content into a table to be able to load into PowerBI.
