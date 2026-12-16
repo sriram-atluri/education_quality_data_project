@@ -50,7 +50,7 @@ This design section describes how this project implements the data engineering l
 
 ### Architecture and technology choices
 
-The primary technology stack for this project centers on Databricks for scalable compute, data transformation, and SQL analytics. This will be paired with Azure Data Factory (ADF) for pipeline orchestration, automating the data ingestion flow from the Urban Institute and College Scorecard APIs, along with Opportunity Insights. The Python programming language will be used within the Databricks notebook.
+The primary technology stack for this project centers on Databricks for scalable compute, data transformation, and SQL analytics. This will be paired with Databricks catalog/volumes for pipeline orchestration, automating the data ingestion flow from the Urban Institute and College Scorecard APIs, along with Opportunity Insights. The Python programming language will be used within the Databricks notebook.
 
 ### Data storage
 
@@ -116,3 +116,4 @@ The data is now more cleaned up.
 2. The College Scorecard and Opportunity Insights data are joined, followed by the Urban Institute Data Portal, all of which will be joined by School Name.
 3. The dataset from the second to last step should save in the directory combined_data_gold.
 4. A table is created at the end to recreate the saved content into a table to be able to load into PowerBI.
+5. Create the visualizations as desired. A sample is provided in SilverToGold.
